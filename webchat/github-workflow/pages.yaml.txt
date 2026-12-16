@@ -1,0 +1,79 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # Restore the compiled wasm if the Rust inputs are unchanged.
+      # Bump the "v1" prefix to force a full rebuild.
+      - name: Cache built wasm
+        id: wasm-cache
+        uses: actions/cache@v4
+        with:
+          path: public/wasm
+          key: wasm-v1-${{ hashFiles('src/**', 'Cargo.toml', 'Cargo.lock', '.cargo/**') }}
+
+      # Everything below only runs when the Rust code changed (cache miss)
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.wasm-cache.outputs.cache-hit != 'true'
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo dependencies
+        if: steps.wasm-cache.outputs.cache-hit != 'true'
+        uses: Swatinem/rust-cache@v2
+
+      # Try the prebuilt binary first (fast)
+      - name: Install wasm-bindgen-cli (prebuilt)
+        id: bindgen-prebuilt
+        if: steps.wasm-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.122
+
+      # Fall back to compiling it only if the prebuilt install failed
+      - name: Install wasm-bindgen-cli (from source fallback)
+        if: steps.wasm-cache.outputs.cache-hit != 'true' && steps.bindgen-prebuilt.outcome == 'failure'
+        run: cargo install wasm-bindgen-cli --version 0.2.122 --locked
+
+      - name: Build release wasm
+        if: steps.wasm-cache.outputs.cache-hit != 'true'
+        run: npm run build:release
+
+      # Fail loudly instead of deploying a site with no wasm
+      - name: Verify wasm exists
+        run: test -n "$(ls -A public/wasm 2>/dev/null)"
+
+      - uses: actions/configure-pages@v5
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

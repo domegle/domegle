@@ -1,0 +1,4 @@
+iroh>=1.1.0
+PySide6>=6.7
+websockets>=12
+maturin

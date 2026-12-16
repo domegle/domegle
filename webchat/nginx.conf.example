@@ -1,0 +1,61 @@
+# Copy this file into your NGINX site's configuration directory, then replace
+# the example domain, document root, and certificate paths below.
+# This file contains server blocks intended to be included from NGINX's http {}.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name example.com www.example.com;
+
+    # Keep HTTP available only to send visitors to the secure site.
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen [::]:443 ssl;
+    listen 443 ssl http2;
+    server_name example.com www.example.com;
+
+    # Point this at the repository's built static files, not the repository root.
+    root /var/www/domegle/webchat/public;
+    index index.html;
+
+    ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
+
+    # Compress text assets. WebAssembly is also compressible over HTTP.
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types
+        application/javascript
+        application/json
+        application/wasm
+        application/xml
+        image/svg+xml
+        text/css
+        text/javascript
+        text/plain;
+
+    # These files are served by exact path; this is not a single-page app router.
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # The bundle uses stable filenames, so require revalidation after deployments.
+    location ~* \.wasm$ {
+        default_type application/wasm;
+        try_files $uri =404;
+        add_header Cache-Control "no-cache";
+    }
+
+    location ~* \.(?:html|js|css)$ {
+        try_files $uri =404;
+        add_header Cache-Control "no-cache";
+    }
+
+    # Do not serve hidden files such as .git or environment files.
+    location ~ /\. {
+        deny all;
+    }
+}

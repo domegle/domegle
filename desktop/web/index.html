@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1e90ff" />
+  <title>Domegle — Video chat</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="video-wall" aria-label="Video chat">
+      <article class="video-card self-card" aria-label="Your camera">
+        <video id="localVideo" autoplay playsinline muted></video>
+        <div id="localPlaceholder" class="local-placeholder" hidden>
+          <i class="bi bi-person-video3" aria-hidden="true"></i>
+          <span>Your camera is off</span>
+        </div>
+        <div class="video-topline">
+          <span class="identity-chip"><span class="avatar self-avatar"><i class="bi bi-person-fill"></i></span><span><strong>You</strong><small id="backendTag">connecting</small></span></span>
+          <span class="live-indicator"><span class="dot"></span> YOU</span>
+        </div>
+        <!-- <div class="self-caption">You</div> -->
+      </article>
+
+      <article class="video-card stranger-card" aria-label="Stranger's camera">
+        <video id="remoteVideo" autoplay playsinline></video>
+        <div class="overlay" id="remoteOverlay">
+          <div class="overlay-inner">
+            <div class="spinner" id="spinner" hidden></div>
+            <span class="empty-avatar"><i class="bi bi-camera-video"></i></span>
+            <p class="overlay-title" id="overlayTitle">Ready to meet someone?</p>
+            <p class="overlay-sub" id="overlaySub">Press Start when you’re ready.</p>
+          </div>
+        </div>
+        <div class="video-topline">
+          <span class="identity-chip"><span class="avatar stranger-avatar"><i class="bi bi-person-fill"></i></span><span><strong id="peerName">Stranger</strong><small id="peerId">Waiting for a match</small></span></span>
+          <span class="live-indicator stranger-live"><span class="dot"></span> LIVE</span>
+        </div>
+        <div class="badge" id="connBadge" hidden></div>
+      </article>
+
+      <nav class="call-controls" aria-label="Call controls">
+        <button class="control-button start-button" id="startBtn" type="button"><i class="bi bi-play-fill"></i><span>Start</span></button>
+        <button class="control-button next-button" id="nextBtn" type="button" disabled><i class="bi bi-skip-forward-fill"></i><span>Next</span></button>
+        <button class="control-button stop-button" id="stopBtn" type="button" disabled aria-label="Stop"><i class="bi bi-stop-circle"></i></button>
+        <span class="control-divider"></span>
+        <button class="control-button round-button" id="micBtn" type="button" aria-pressed="true" aria-label="Toggle microphone"><i class="bi bi-mic-fill"></i></button>
+        <button class="control-button round-button" id="camBtn" type="button" aria-pressed="true" aria-label="Toggle camera"><i class="bi bi-camera-video-fill"></i></button>
+      </nav>
+    </section>
+
+    <aside class="chat-panel" aria-label="Text chat">
+      <header class="chat-topbar">
+        <!-- 
+          <span class="chat-tab you-tab"><span class="avatar self-avatar"><i class="bi bi-person-fill"></i></span><span class="tab-online"></span></span>
+          <span class="chat-tab stranger-tab"><span class="avatar stranger-avatar"><i class="bi bi-person-fill"></i></span><span class="tab-online"></span></span>
+          -->
+          <div class="chat-tabs" aria-hidden="true">
+            <span title="Peers on Domegle" class="chat-tab" style="display: flex; flex-direction: row; gap: 5px;background: inherit;"> <span id="peerCount">0</span> <i class="bi bi-people"></i> </span>
+          </div>
+
+        <div class="chat-actions">
+          
+          
+
+          <button class="icon-button" id="donateBtn" type="button" aria-label="Donate" title="Donate"><i class="bi bi-heart-fill"></i></button>
+          <button class="icon-button notification-button" id="notificationsBtn" type="button" aria-label="Release notifications" aria-haspopup="dialog" aria-controls="releaseDialog" title="Release notifications">
+            <i class="bi bi-bell-fill" aria-hidden="true"></i>
+            <span class="notification-dot" id="releaseBadge" hidden></span>
+          </button>
+          <button class="icon-button" id="settingsBtn" type="button" aria-label="Settings" title="Settings"><i class="bi bi-gear-fill"></i></button>
+        </div>
+      </header>
+
+      
+      <span id="nodeId" hidden></span>
+      
+      <div class="messages" id="messages" aria-live="polite" aria-label="Messages"></div>
+      <div class="typing" id="typing" hidden>Stranger is typing…</div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <div class="composer-box">
+          <input id="input" type="text" placeholder="Send a message…" maxlength="2000" disabled aria-label="Message" />
+          <div class="composer-tools">
+            <div class="emoji-picker-wrap">
+              <button class="emoji-toggle" id="emojiToggle" type="button" aria-label="Choose an emoji" aria-expanded="false" aria-controls="emojiPicker" disabled><i class="bi bi-emoji-smile"></i></button>
+              <div class="emoji-picker" id="emojiPicker" role="group" aria-label="Emoji picker" hidden>
+                <button type="button" aria-label="Grinning face">😀</button>
+                <button type="button" aria-label="Smiling face">😊</button>
+                <button type="button" aria-label="Laughing face">😂</button>
+                <button type="button" aria-label="Heart eyes">😍</button>
+                <button type="button" aria-label="Smiling with hearts">🥰</button>
+                <button type="button" aria-label="Sunglasses face">😎</button>
+                <button type="button" aria-label="Thinking face">🤔</button>
+                <button type="button" aria-label="Party face">🥳</button>
+                <button type="button" aria-label="Waving hand">👋</button>
+                <button type="button" aria-label="Thumbs up">👍</button>
+                <button type="button" aria-label="Clapping hands">👏</button>
+                <button type="button" aria-label="Raised hands">🙌</button>
+                <button type="button" aria-label="Handshake">🤝</button>
+                <button type="button" aria-label="Red heart">❤️</button>
+                <button type="button" aria-label="Blue heart">💙</button>
+                <button type="button" aria-label="Sparkles">✨</button>
+                <button type="button" aria-label="Fire">🔥</button>
+                <button type="button" aria-label="Party popper">🎉</button>
+                <button type="button" aria-label="Eyes">👀</button>
+                <button type="button" aria-label="Coffee">☕</button>
+              </div>
+            </div>
+            <button class="send-button" id="sendBtn" type="submit" disabled aria-label="Send message"><i class="bi bi-arrow-up"></i></button>
+          </div>
+        </div>
+        <span class="chat-footnote">Be yourself. Be respectful.</span>
+      </form>
+    </aside>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings-body">
+      <h2><i class="bi bi-gear-fill"></i> Settings</h2>
+      <label for="nickInput">Display name</label>
+      <input id="nickInput" type="text" maxlength="32" placeholder="stranger" />
+      <label for="ticketOut">Your ticket <span class="muted">(share it so others can find you)</span></label>
+      <textarea id="ticketOut" rows="5" readonly style="overflow: hidden;width:100%;"></textarea>
+      <button class="dialog-action" id="copyTicket" type="button">Copy ticket</button>
+      <label for="seedInput">Add a bootstrap ticket</label>
+      <input id="seedInput" type="text" placeholder="endpoint..." />
+      <button class="dialog-action" id="addSeed" type="button">Add seed</button>
+      <label>Node log</label>
+      <div class="log mono" id="log"></div>
+      <menu><button value="close" class="dialog-close">Close</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="donate" class="donate-dialog">
+    <h2><i class="bi bi-heart-fill"></i> Support Domegle</h2>
+    <p>Domegle is free and stays free. There’s no paid tier. If you’d like to chip in, you can support the project here:</p>
+    <ul>
+      <li><a href="https://buymeacoffee.com/domegle" target="_blank" rel="noreferrer">Buy Me a Coffee</a></li>
+      <li><a href="https://ko-fi.com/johnpinto" target="_blank" rel="noreferrer">Ko-fi</a></li>
+      <li><strong>Bitcoin:</strong> <code>bc1q0xlqypevphq5lcpqkcpw3pcj4jwv980f2fxtj0</code></li>
+      <li><strong>Ethereum:</strong> <code>0xcA2A6D0491c083bc5979bA07E0C85DC58300481D</code></li>
+      <li><strong>Solana:</strong> <code>6U4MhEnoNjixCSscVueXoUYSFHe4a9Sh5kbqjdrfoN12</code></li>
+    </ul>
+    <menu><form method="dialog"><button class="dialog-close">Close</button></form></menu>
+  </dialog>
+
+  <dialog id="releaseDialog" class="release-dialog" aria-labelledby="releaseDialogTitle">
+    <header class="release-dialog-header">
+      <div>
+        <h2 id="releaseDialogTitle"><i class="bi bi-bell-fill" aria-hidden="true"></i> Updates</h2>
+        <p>Windows desktop release notes from GitHub.</p>
+      </div>
+      <form method="dialog"><button class="dialog-icon-close" aria-label="Close notifications">&times;</button></form>
+    </header>
+    <p class="release-status" id="releaseStatus" role="status" aria-live="polite">Checking for releases…</p>
+    <div class="release-list" id="releaseList"></div>
+    <footer class="release-dialog-footer">
+      <button class="release-refresh" id="checkForUpdatesBtn" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Check for updates</button>
+      <form method="dialog"><button class="dialog-close">Close</button></form>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var stored = localStorage.getItem('domegle-theme');
+        if (stored === 'light' || stored === 'dark') root.setAttribute('data-theme', stored);
+      } catch (e) {}
+    })();
+  </script>
+  <script src="app.js"></script>
+  <script>
+    // Keep the chat's match label in sync with the name populated by app.js.
+    (function () {
+      var peer = document.getElementById('peerName');
+      var label = document.getElementById('chatPeerName');
+      if (!peer || !label) return;
+      new MutationObserver(function () {
+        label.textContent = peer.textContent === 'Stranger' || peer.textContent === 'No stranger yet'
+          ? 'Your next conversation' : peer.textContent;
+      }).observe(peer, { childList: true, characterData: true, subtree: true });
+    })();
+  </script>
+</body>
+</html>
