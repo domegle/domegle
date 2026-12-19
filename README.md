@@ -23,9 +23,6 @@ border-radius:5px">
 
 <br>
 
-[Main Website](https://pj8912.github.io/website)
-
-<br>
 
 
 
@@ -41,9 +38,9 @@ border-radius:5px">
 ## Downloads
 | Platform | Apps |
 |----------|--------|
-| Windows 11 (x86_64) | `📂 Domegle-Windows-Desktop` ,`Domegle.exe` from [releases](https://github.com/pj8912/domegle/releases) |
-| Android (8+)| `Domegle.apk` from [releases](https://github.com/pj8912/domegle/releases) |
-| Linux | `📂 Domegle-Linux-Desktop` from [releases](https://github.com/pj8912/domegle/releases) |
+| Windows 11 (x86_64) | `📂 Domegle-Windows-Desktop` ,`Domegle.exe` from [releases](https://github.com/domegle/domegle/releases) |
+| Android (8+)| `Domegle.apk` from [releases](https://github.com/domegle/domegle/releases) |
+
 
 
 
@@ -58,7 +55,7 @@ cd desktop
 
 Install requirements
 ```
-pip install -r requriements.txt
+pip install -r requirements.txt
 ```
 Run 
 ```shell
