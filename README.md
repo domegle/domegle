@@ -10,12 +10,19 @@ border-radius:5px">
 </p>
 
 
- 
-<a href="#">
-  <img alt="Runs on macOS, Windows, Linux and the Web" src="https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20Linux%20%C2%B7%20macOS%20%C2%B7%20Web-3b5bdb?style=flat-square">
-</a>
+<p align="center">
+  <strong><a href="https://github.com/domegle/domegle/releases/tag/domegle-desktop-windows-v1.0.0">Get Domegle for Windows</a></strong>
+  &nbsp; · &nbsp;
+  <strong><a href="https://github.com/domegle/domegle/releases/tag/android-v1.0.0">Get the Android APK</a></strong><br>
+  <a href="#run-on-desktop">Linux &amp; macOS</a> &nbsp; · &nbsp;
+  <a href="webchat/">Web client</a> &nbsp; · &nbsp;
+  <a href="#self-hosting">Self-hosting</a>
+</p>
 
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-a3e635?style=flat-square&labelColor=0c0e12&color=a3e635" alt="AGPL-3.0"></a>
+
+<a href="LICENSE">
+<img src="https://img.shields.io/badge/license-AGPL--3.0-a3e635?style=flat-square&labelColor=0c0e12&color=a3e635" alt="AGPL-3.0">
+</a>
 
 <br>
 <a href="#self-hosting"> <img src="assets/badges/badge-selfhost.svg" alt="Self host Domegle" height="40"></a>
@@ -24,22 +31,22 @@ border-radius:5px">
 <br>
 
 
-
-
-
-
-
-
 <a href="https://buymeacoffee.com/domegle"><img src="assets/badges/badge-coffee.svg" alt="Support Domegleon Buy me a coffee" height="40"></a>
 <a href="https://ko-fi.com/johnpinto"><img src="assets/badges/badge-kofi.svg" alt="Support Domegle on Ko-fi" height="40"></a>
 </div>
 
+<br>
 
-## Downloads
+> [!IMPORTANT]
+> **18+ only.** Chats are unmoderated. Keep personal details private and use **Stop** to leave at any time.
+
+## Try Domegle
 | Platform | Apps |
 |----------|--------|
-| Windows 11 (x86_64) | `📂 Domegle-Windows-Desktop` ,`Domegle.exe` from [releases](https://github.com/domegle/domegle/releases) |
+| Windows 11 · x64 | Download [`Domegle.exe`][windows] or extract [`📂 Domegle-Windows-Desktop.7z`][windows] and run the app inside. |
 | Android (8+)| `Domegle.apk` from [releases](https://github.com/domegle/domegle/releases) |
+| Linux & macOS | [Run the desktop app from source](#run-on-desktop). |
+| Browser | [Build the web client](webchat/#build) and open it locally, or [deploy it over HTTPS](webchat/#deploy). |
 
 
 
@@ -165,3 +172,7 @@ Domegle is free and stays free: AGPL, no paid tier, nothing held back for sponso
 **Domegle's own code** is licensed under the [GNU AGPL v3.0](LICENSE). You can self-host, use,
 modify and share it; if you run a modified version as a network service, you have to offer that
 version's source under the same license.
+
+
+[windows]: https://github.com/domegle/domegle/releases/tag/domegle-desktop-windows-v1.0.0
+[android]: https://github.com/domegle/domegle/releases/tag/android-v1.0.0
