@@ -197,7 +197,7 @@ class NodeRuntime:
         import iroh
 
         # uniffi needs to know which loop to hand results back to.
-        iroh.iroh_ffi.uniffi_set_event_loop(asyncio.get_running_loop())
+        iroh.iroh_ffi.uniffi_set_default_event_loop(asyncio.get_running_loop())
 
         core_holder: dict = {}
 

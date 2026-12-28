@@ -88,6 +88,11 @@ Domegle explores a different division of responsibilities:
 - WebRTC carries live camera, microphone, and preferred low-latency text traffic directly between paired browsers;
 - the desktop interface is implemented as a local web page embedded in Qt WebEngine.
 
+
+<div align="center">
+<img src="assets/domegle-p2p-sketch.png" width="700">
+</div>
+
 Together, these choices mean there is no central point of failure. The principal design goals are decentralised discovery, direct peer-to-peer media where possible, a standard browser WebRTC implementation, and a user interface that can be developed and tested as ordinary HTML, CSS, and JavaScript. Because every supporting service is replaceable, running any part of the network is optional, see [Self-Hosting](#self-hosting)
 if you want to operate one.
 
